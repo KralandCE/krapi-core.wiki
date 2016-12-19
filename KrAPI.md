@@ -7,7 +7,7 @@ krapi
 				[VERSION]
 					buildings.json // all buildings with levels
 					item_recipes.json
-					provinces.json 
+					districts.json 
 					event_type.json // events are "normal" "anim" "maj"
 					orders.json
 					rules.json
@@ -18,7 +18,7 @@ krapi
 			stats
 				[VERSION]
 		history
-			[YYYY/MM/DD]
+			[YYYY-MM-DD]
 				version.json
 				dynamic // may be pruned
 					cities.json // all cities at the given day
@@ -46,7 +46,7 @@ krapi
 							image1_hash.png
 							image2_hash.png
 		stats
-			[YYYY/MM/DD]
+			[YYYY-MM-DD]
 				version.json
 				dynamic
 					...
