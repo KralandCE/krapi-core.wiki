@@ -2,11 +2,11 @@ Contenu de l'API
 
 	krapi
 		v6c
-			data
+			data // immutable data required for both history and stats
 				kraland
 					[VERSION]
 						buildings.json // all buildings with levels
-						item_recipes.json
+						item_recipes.json // items required for crafting
 						provinces.json 
 						event_type.json // events are "normal" "anim" "maj"
 						orders.json
@@ -17,16 +17,21 @@ Contenu de l'API
 					[VERSION]
 				stats
 					[VERSION]
-			history
-				[YYYY/MM/DD]
-					version.json
-					dynamic // may be pruned
+			dynamic
+				[YYYY-MM-DD] // last one
+					version.json // kraland and krapi
+					items
 						cities.json // all cities at the given day
 						buildings.json // around 1Mo/day
 						items.json // around 5Mo/day
-					static
-						events.json
-						cities.json
+				[YYYY-MM-DD ... last30days]
+				[YYYY-MM-DD ... twoPerMonthes]
+			history // day by day history, must not contains anything processed
+				[YYYY-MM-DD]
+					version.json // kraland and krapi
+					events.json
+					cities.json
+					factions
 						rk.json
 						eb.json
 						pc.json
@@ -39,21 +44,20 @@ Contenu de l'API
 						members.json
 						staff.json
 						organisations.json
+			stats // everything inferred from history, what changed between today and yesterday
+				[YYYY-MM-DD]
+					version.json // kraland and krapi and stats
+					accounts
+						creation.json
+						deletion.json
+					characters
+						creation.json
+						deletion.json
+						modification.json
 					users
 						[ID_KRALAND]
 							avatars
-								fetched_url.json // should we store visited url to avoid redownloading them ? What about random avatars ?
 								image1_hash.png
 								image2_hash.png
-			stats
-				[YYYY/MM/DD]
-					version.json
-					dynamic
+					items
 						...
-					static
-						account_creations.json
-						account_deletions.json
-						character_creations.json
-						character_deletions.json
-						character_modifications.json
-					
